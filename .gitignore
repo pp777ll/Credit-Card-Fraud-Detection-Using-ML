@@ -1,0 +1,17 @@
+
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Dataset and transaction IDs
+datasets/*.csv
+transaction_10000_ids.txt
+transaction_10000_test_ids.txt
+
+# Model files (can be uploaded separately if needed)
+models/*.pkl

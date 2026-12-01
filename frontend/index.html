@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FraudGuard | Transaction Security</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+
+<header class="navbar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            💳
+        </div>
+
+        <div>
+
+            <h2>FraudGuard</h2>
+
+            <span>
+                AI Transaction Security
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="system-status">
+
+        <span class="status-dot"></span>
+
+        <span>
+            AI SYSTEM ONLINE
+        </span>
+
+    </div>
+
+</header>
+
+
+
+<main class="container">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div>
+
+            <p class="eyebrow">
+                INDIAN TRANSACTION SECURITY
+            </p>
+
+            <h1>
+                Detect fraud
+                <span>before it hurts.</span>
+            </h1>
+
+            <p class="hero-text">
+
+                Enter a transaction ID from your transaction
+                database and let the machine-learning engine
+                analyze it instantly.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SEARCH -->
+
+    <section class="search-card">
+
+        <div class="search-heading">
+
+            <div class="search-icon">
+                🔎
+            </div>
+
+            <div>
+
+                <h2>
+                    Analyze Transaction
+                </h2>
+
+                <p>
+                    Search using the transaction ID
+                    <strong>trans_num</strong>
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="transactionId"
+                placeholder="Example: 40919AD6A544471D9914B2F2"
+                autocomplete="off"
+            >
+
+            <button
+                id="analyzeButton"
+                onclick="analyzeTransaction()"
+            >
+
+                <span id="buttonText">
+                    Analyze Transaction
+                </span>
+
+                <span
+                    id="loader"
+                    class="loader hidden"
+                ></span>
+
+            </button>
+
+        </div>
+
+
+        <div class="quick-test">
+
+            <span>
+                Quick test:
+            </span>
+
+            <button
+                onclick="setTransaction('40919AD6A544471D9914B2F2')"
+            >
+                Fraud ID
+            </button>
+
+            <button
+                onclick="setTransaction('F9B3BD3C357043C6B48ACC9D')"
+            >
+                Genuine ID
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ERROR -->
+
+    <div
+        id="errorBox"
+        class="error-box hidden"
+    ></div>
+
+
+
+    <!-- RESULTS -->
+
+    <section
+        id="resultSection"
+        class="hidden"
+    >
+
+
+        <!-- RESULT HEADER -->
+
+        <div
+            id="resultBanner"
+            class="result-banner"
+        >
+
+            <div>
+
+                <p class="eyebrow">
+                    AI ANALYSIS COMPLETE
+                </p>
+
+                <h2 id="predictionText">
+                    -
+                </h2>
+
+                <p id="predictionDescription">
+                    -
+                </p>
+
+            </div>
+
+
+            <div
+                id="resultIcon"
+                class="result-icon"
+            >
+                -
+            </div>
+
+        </div>
+
+
+
+        <!-- PROBABILITY CARDS -->
+
+        <div class="probability-grid">
+
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+
+                    <span>
+                        Genuine Probability
+                    </span>
+
+                    <span>
+                        🛡️
+                    </span>
+
+                </div>
+
+                <div
+                    id="genuineProbability"
+                    class="metric-value"
+                >
+                    0%
+                </div>
+
+                <div class="progress-track">
+
+                    <div
+                        id="genuineBar"
+                        class="progress-bar genuine-bar"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+
+                    <span>
+                        Fraud Probability
+                    </span>
+
+                    <span>
+                        🚨
+                    </span>
+
+                </div>
+
+                <div
+                    id="fraudProbability"
+                    class="metric-value"
+                >
+                    0%
+                </div>
+
+                <div class="progress-track">
+
+                    <div
+                        id="fraudBar"
+                        class="progress-bar fraud-bar"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TRANSACTION DETAILS -->
+
+        <div class="section-card">
+
+            <div class="section-title">
+
+                <span>
+                    📋
+                </span>
+
+                <div>
+
+                    <h3>
+                        Transaction Details
+                    </h3>
+
+                    <p>
+                        Information retrieved from the dataset
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="details-grid">
+
+
+                <div class="detail">
+
+                    <span>
+                        Transaction ID
+                    </span>
+
+                    <strong
+                        id="transactionIdResult"
+                        class="transaction-id"
+                    >
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <span>
+                        Cardholder
+                    </span>
+
+                    <strong id="cardholder">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <span>
+                        Amount
+                    </span>
+
+                    <strong id="amount">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <span>
+                        Merchant
+                    </span>
+
+                    <strong id="merchant">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <span>
+                        Category
+                    </span>
+
+                    <strong id="category">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <span>
+                        Payment Method
+                    </span>
+
+                    <strong id="paymentMethod">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <span>
+                        State
+                    </span>
+
+                    <strong id="state">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <span>
+                        Date & Time
+                    </span>
+
+                    <strong id="datetime">
+                        -
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- VERIFICATION -->
+
+        <div class="section-card verification-card">
+
+            <div class="section-title">
+
+                <span>
+                    🧠
+                </span>
+
+                <div>
+
+                    <h3>
+                        Model Verification
+                    </h3>
+
+                    <p>
+                        AI prediction compared with the dataset label
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="verification-grid">
+
+
+                <div class="verification-item">
+
+                    <span>
+                        AI Prediction
+                    </span>
+
+                    <strong id="aiPrediction">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="verification-item">
+
+                    <span>
+                        Actual Dataset Label
+                    </span>
+
+                    <strong id="actualLabel">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div
+                    id="verificationResult"
+                    class="verification-result"
+                >
+                    -
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FRAUD REASON -->
+
+        <div
+            id="fraudReasonCard"
+            class="section-card fraud-reason hidden"
+        >
+
+            <div class="section-title">
+
+                <span>
+                    ⚠️
+                </span>
+
+                <div>
+
+                    <h3>
+                        Fraud Reason
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <p id="fraudReason">
+                -
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <span>
+            FraudGuard
+        </span>
+
+        <span>
+            •
+        </span>
+
+        <span>
+            Machine Learning Fraud Detection
+        </span>
+
+    </footer>
+
+
+</main>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
